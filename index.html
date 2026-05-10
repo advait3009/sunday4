@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centre For Skin | Dr. Gaurav Nakra | Pediatric Dermatologist Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6b3fa0;
+    --light-purple: #8b5cc8;
+    --lavender: #ede9f7;
+    --blush: #fdf4ff;
+    --gold: #f59e0b;
+    --teal: #0891b2;
+    --white: #ffffff;
+    --dark: #1a1025;
+    --gray: #6b7280;
+    --border: #e9e3f5;
+    --soft: #f8f5ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; color: var(--dark); background: var(--white); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(107,63,160,0.08);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 0 6%; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 1rem; }
+  .logo-bubble { width: 50px; height: 50px; background: linear-gradient(135deg, var(--purple), var(--light-purple)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+  .logo-text h1 { font-size: 1.05rem; font-weight: 700; color: var(--dark); }
+  .logo-text p { font-size: 0.68rem; color: var(--purple); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.1rem; }
+  .nav-links { display: flex; gap: 0.5rem; list-style: none; }
+  .nav-links a { display: block; padding: 0.5rem 1rem; color: var(--dark); font-size: 0.88rem; font-weight: 500; text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+  .nav-links a:hover { background: var(--lavender); color: var(--purple); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-phone { font-size: 0.88rem; color: var(--purple); font-weight: 700; }
+  .nav-appt { background: linear-gradient(135deg, var(--purple), var(--light-purple)); color: white; padding: 0.65rem 1.6rem; font-size: 0.85rem; font-weight: 700; border: none; cursor: pointer; border-radius: 50px; font-family: 'Outfit', sans-serif; transition: all 0.3s; box-shadow: 0 4px 15px rgba(107,63,160,0.3); }
+  .nav-appt:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(107,63,160,0.4); }
+
+  /* HERO CAROUSEL */
+  .hero { margin-top: 76px; position: relative; overflow: hidden; height: 580px; }
+  .hero-slides { display: flex; transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1); height: 100%; }
+  .hs { min-width: 100%; height: 100%; position: relative; display: flex; align-items: center; overflow: hidden; }
+  .hs-bg { position: absolute; inset: 0; }
+  .hs1 .hs-bg { background: linear-gradient(135deg, #4a1a80 0%, #6b3fa0 35%, #8b5cc8 65%, #ede9f7 100%); }
+  .hs2 .hs-bg { background: linear-gradient(135deg, #1a4a60 0%, #0a6a8a 35%, #2a9abc 65%, #e0f5ff 100%); }
+  .hs3 .hs-bg { background: linear-gradient(135deg, #4a2a1a 0%, #7a4a1a 35%, #c97a1a 65%, #fff0e0 100%); }
+  .hs-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 30%);
+  }
+  .hs-content { position: relative; z-index: 2; padding: 0 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; }
+  .hs-left { }
+  .hs-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px); color: white; padding: 0.4rem 1.2rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; border-radius: 50px; margin-bottom: 1.5rem;
+  }
+  .hs-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: white; line-height: 1.2; margin-bottom: 1.2rem; font-weight: 600; }
+  .hs-title em { font-style: italic; color: rgba(255,255,255,0.85); }
+  .hs-desc { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2rem; }
+  .hs-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .hs-btn-w { background: white; color: var(--purple); padding: 0.85rem 1.8rem; font-size: 0.85rem; font-weight: 700; border: none; cursor: pointer; border-radius: 50px; font-family: 'Outfit', sans-serif; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .hs-btn-w:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .hs-btn-o { background: transparent; color: white; padding: 0.85rem 1.8rem; font-size: 0.85rem; font-weight: 600; border: 2px solid rgba(255,255,255,0.5); cursor: pointer; border-radius: 50px; font-family: 'Outfit', sans-serif; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .hs-btn-o:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .hs-right { display: flex; flex-direction: column; gap: 0.8rem; }
+  .hs-card-mini { background: rgba(255,255,255,0.12); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); padding: 1rem 1.2rem; border-radius: 12px; display: flex; gap: 0.8rem; align-items: center; }
+  .hsc-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .hsc-val { font-size: 1rem; font-weight: 700; color: white; }
+  .hsc-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.7); }
+
+  /* Hero Controls */
+  .hero-ctrl { position: absolute; bottom: 2rem; left: 8%; z-index: 10; display: flex; gap: 0.5rem; }
+  .h-ind { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; transition: all 0.3s; }
+  .h-ind.active { background: white; width: 28px; border-radius: 4px; }
+  .h-arr { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  .h-arr:hover { background: white; color: var(--purple); }
+  .h-prev { left: 1.5rem; }
+  .h-next { right: 1.5rem; }
+
+  /* WHY CHOOSE */
+  .why-strip { background: var(--soft); padding: 0; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .why-item { padding: 2rem 1.5rem; text-align: center; border-right: 1px solid var(--border); transition: all 0.3s; cursor: pointer; }
+  .why-item:hover { background: var(--lavender); }
+  .why-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .why-title { font-size: 0.88rem; font-weight: 700; color: var(--dark); }
+  .why-sub { font-size: 0.75rem; color: var(--gray); margin-top: 0.3rem; }
+
+  /* ABOUT */
+  .about { padding: 5rem 8%; background: var(--white); }
+  .about-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; }
+  .doctor-profile { background: var(--blush); border-radius: 24px; overflow: hidden; border: 1px solid var(--border); }
+  .dp-img { background: linear-gradient(160deg, var(--purple) 0%, var(--light-purple) 100%); height: 320px; display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; }
+  .dp-badge { position: absolute; bottom: 1rem; left: 1rem; background: white; padding: 0.6rem 1rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .dp-badge-title { font-size: 0.68rem; color: var(--purple); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .dp-badge-val { font-size: 0.88rem; font-weight: 700; color: var(--dark); }
+  .dp-info { padding: 1.5rem 2rem; }
+  .dp-info h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; color: var(--dark); }
+  .dp-info .specialty { font-size: 0.78rem; color: var(--purple); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+  .dp-info .dp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1.2rem; }
+  .dp-stat { text-align: center; padding: 0.8rem; background: white; border-radius: 10px; border: 1px solid var(--border); }
+  .dp-stat-num { font-size: 1.3rem; font-weight: 800; color: var(--purple); }
+  .dp-stat-lbl { font-size: 0.62rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+  .about-text h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--dark); margin-bottom: 1rem; font-weight: 600; }
+  .about-text h2 em { font-style: italic; color: var(--purple); }
+  .about-text p { color: var(--gray); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-features { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.5rem 0; }
+  .af { display: flex; gap: 0.8rem; align-items: flex-start; padding: 1rem 1.2rem; background: var(--soft); border-radius: 10px; border: 1px solid var(--border); }
+  .af-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .af-title { font-size: 0.88rem; font-weight: 700; color: var(--dark); }
+  .af-desc { font-size: 0.78rem; color: var(--gray); margin-top: 0.1rem; }
+  .btn-purple { background: linear-gradient(135deg, var(--purple), var(--light-purple)); color: white; padding: 0.9rem 2.2rem; font-size: 0.88rem; font-weight: 700; border: none; cursor: pointer; border-radius: 50px; font-family: 'Outfit', sans-serif; transition: all 0.3s; text-decoration: none; display: inline-block; box-shadow: 0 4px 15px rgba(107,63,160,0.3); }
+  .btn-purple:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(107,63,160,0.4); }
+
+  /* SERVICES CARDS */
+  .services { padding: 5rem 8%; background: var(--soft); }
+  .services-head { text-align: center; margin-bottom: 3.5rem; }
+  .services-head h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--dark); font-weight: 600; }
+  .services-head h2 em { font-style: italic; color: var(--purple); }
+  .services-head p { color: var(--gray); margin-top: 0.8rem; font-size: 0.95rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .sc { background: white; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer; }
+  .sc:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(107,63,160,0.12); border-color: var(--purple); }
+  .sc-icon-wrap { height: 100px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .sc1 .sc-icon-wrap { background: linear-gradient(135deg, #ede9f7, #d8cef5); }
+  .sc2 .sc-icon-wrap { background: linear-gradient(135deg, #e0f5ff, #c0e8f8); }
+  .sc3 .sc-icon-wrap { background: linear-gradient(135deg, #fff0e8, #ffd8c0); }
+  .sc4 .sc-icon-wrap { background: linear-gradient(135deg, #e8fff0, #c0f8d8); }
+  .sc5 .sc-icon-wrap { background: linear-gradient(135deg, #fff8e0, #f8e8a0); }
+  .sc6 .sc-icon-wrap { background: linear-gradient(135deg, #ffe8f0, #f8c0d8); }
+  .sc-body { padding: 1.5rem 1.8rem; }
+  .sc-title { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.6rem; }
+  .sc-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.7; }
+  .sc-link { display: flex; align-items: center; gap: 0.3rem; color: var(--purple); font-size: 0.8rem; font-weight: 700; margin-top: 1rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 5rem 8%; background: white; }
+  .test-top { text-align: center; margin-bottom: 3.5rem; }
+  .test-top h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; color: var(--dark); font-weight: 600; }
+  .test-top h2 em { font-style: italic; color: var(--purple); }
+  .test-top p { color: var(--gray); margin-top: 0.8rem; }
+  .test-carousel-wrap { position: relative; overflow: hidden; }
+  .test-slides { display: flex; transition: transform 0.7s ease; }
+  .ts-slide { min-width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .tc { background: var(--soft); border-radius: 20px; padding: 2rem; border: 1px solid var(--border); transition: all 0.3s; }
+  .tc:hover { box-shadow: 0 10px 30px rgba(107,63,160,0.1); border-color: var(--purple); background: white; }
+  .tc-stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .tc-text { font-size: 0.88rem; color: var(--gray); line-height: 1.8; font-style: italic; }
+  .tc-auth { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.5rem; }
+  .tc-av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--light-purple)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0; }
+  .tc-name { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+  .tc-loc { font-size: 0.72rem; color: var(--gray); }
+  .test-nav { display: flex; gap: 0.5rem; justify-content: center; margin-top: 2rem; }
+  .tn { width: 10px; height: 10px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.3s; }
+  .tn.active { background: var(--purple); width: 30px; border-radius: 5px; }
+
+  /* APPOINTMENT */
+  .appointment { padding: 5rem 8%; background: var(--blush); }
+  .appt-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; }
+  .appt-card { background: white; border-radius: 24px; padding: 3rem; border: 1px solid var(--border); box-shadow: 0 4px 30px rgba(107,63,160,0.08); }
+  .appt-card h2 { font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 2rem; font-weight: 600; }
+  .appt-card h2 em { font-style: italic; color: var(--purple); }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fg { margin-bottom: 1.2rem; }
+  .fg label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--dark); margin-bottom: 0.4rem; }
+  .fg input, .fg select, .fg textarea { width: 100%; padding: 0.75rem 1.2rem; border: 1.5px solid var(--border); font-size: 0.9rem; font-family: 'Outfit', sans-serif; background: var(--soft); outline: none; border-radius: 10px; transition: all 0.3s; }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--purple); background: white; box-shadow: 0 0 0 4px rgba(107,63,160,0.08); }
+  .sbtn { background: linear-gradient(135deg, var(--purple), var(--light-purple)); color: white; padding: 1rem 2rem; font-size: 0.9rem; font-weight: 700; border: none; cursor: pointer; width: 100%; border-radius: 12px; font-family: 'Outfit', sans-serif; transition: all 0.3s; box-shadow: 0 4px 15px rgba(107,63,160,0.3); }
+  .sbtn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(107,63,160,0.4); }
+  .appt-aside h3 { font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 2rem; font-weight: 600; }
+  .info-tiles { display: flex; flex-direction: column; gap: 1rem; }
+  .it { display: flex; gap: 1rem; background: white; padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border); align-items: flex-start; }
+  .it-icon { width: 42px; height: 42px; background: var(--lavender); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .it-title { font-size: 0.7rem; color: var(--purple); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .it-val { font-size: 0.9rem; color: var(--dark); margin-top: 0.2rem; font-weight: 500; line-height: 1.5; }
+  .fee-pill { background: linear-gradient(135deg, var(--purple), var(--light-purple)); border-radius: 16px; padding: 1.5rem 2rem; text-align: center; margin-top: 0.5rem; }
+  .fee-pill .fp-amt { font-size: 2.5rem; font-weight: 800; color: white; }
+  .fee-pill .fp-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 2px; margin-top: 0.2rem; }
+
+  /* FOOTER */
+  footer { background: var(--dark); }
+  .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding: 4rem 8%; }
+  .fb h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; color: white; margin-bottom: 1rem; }
+  .fb p { font-size: 0.84rem; color: rgba(255,255,255,0.6); line-height: 1.8; }
+  .fb-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+  .social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
+  .social-btn:hover { background: var(--purple); }
+  .fcol h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(107,63,160,0.8); margin-bottom: 1.2rem; font-weight: 700; }
+  .fcol ul { list-style: none; }
+  .fcol ul li { margin-bottom: 0.7rem; }
+  .fcol ul li a { color: rgba(255,255,255,0.6); font-size: 0.85rem; text-decoration: none; transition: color 0.3s; }
+  .fcol ul li a:hover { color: var(--light-purple); }
+  .footer-btm { background: rgba(0,0,0,0.3); padding: 1rem 8%; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+  .footer-btm a { color: var(--light-purple); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .about-layout, .appt-wrap, .services-grid, .ts-slide, .frow { grid-template-columns: 1fr; }
+    .hs-content { grid-template-columns: 1fr; }
+    .hs-right { display: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-bubble">🩺</div>
+      <div class="logo-text">
+        <h1>Centre For Skin</h1>
+        <p>Dr. Gaurav Nakra · Pediatric Dermatologist · Delhi</p>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#appointment">Appointment</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-phone">Vivek Vihar, Delhi</div>
+      <button class="nav-appt" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-slides" id="heroS">
+    <div class="hs hs1">
+      <div class="hs-bg"></div>
+      <div class="hs-shapes"></div>
+      <div class="hs-content">
+        <div class="hs-left">
+          <div class="hs-badge">✨ Pediatric & Adult Dermatology</div>
+          <h2 class="hs-title">Expert Skin Care<br>for <em>Every Age</em></h2>
+          <p class="hs-desc">Delhi's premier dermatology centre specializing in pediatric and adult skin conditions. Dr. Gaurav Nakra brings 20 years of specialized expertise.</p>
+          <div class="hs-btns">
+            <a class="hs-btn-w" href="#appointment">Book Consultation</a>
+            <a class="hs-btn-o" href="#services">Our Services</a>
+          </div>
+        </div>
+        <div class="hs-right">
+          <div class="hs-card-mini"><div class="hsc-icon">👶</div><div><div class="hsc-val">Pediatric Expert</div><div class="hsc-lbl">Specialist in children's skin</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">🏆</div><div><div class="hsc-val">20+ Years</div><div class="hsc-lbl">Of clinical expertise</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">⭐</div><div><div class="hsc-val">₹1,500 Fee</div><div class="hsc-lbl">Expert consultation</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hs hs2">
+      <div class="hs-bg"></div>
+      <div class="hs-shapes"></div>
+      <div class="hs-content">
+        <div class="hs-left">
+          <div class="hs-badge">👶 Children's Skin Specialist</div>
+          <h2 class="hs-title">Gentle Care for<br><em>Little Ones</em></h2>
+          <p class="hs-desc">Specialized pediatric dermatology services tailored to the unique needs of infants, children, and teenagers. Safe, effective, and compassionate care.</p>
+          <div class="hs-btns">
+            <a class="hs-btn-w" href="#services">Pediatric Services</a>
+            <a class="hs-btn-o" href="#about">Meet the Doctor</a>
+          </div>
+        </div>
+        <div class="hs-right">
+          <div class="hs-card-mini"><div class="hsc-icon">🌸</div><div><div class="hsc-val">Gentle Treatments</div><div class="hsc-lbl">Child-safe procedures</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">💊</div><div><div class="hsc-val">Eczema & Rashes</div><div class="hsc-lbl">Pediatric conditions</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">📍</div><div><div class="hsc-val">Karkardooma</div><div class="hsc-lbl">Vivek Vihar, Delhi</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hs hs3">
+      <div class="hs-bg"></div>
+      <div class="hs-shapes"></div>
+      <div class="hs-content">
+        <div class="hs-left">
+          <div class="hs-badge">✨ Advanced Dermatology</div>
+          <h2 class="hs-title">Transform Your<br><em>Skin Story</em></h2>
+          <p class="hs-desc">Comprehensive skin solutions for adults and children alike. From acne to complex dermatological conditions — we have the expertise to help.</p>
+          <div class="hs-btns">
+            <a class="hs-btn-w" href="#testimonials">Patient Stories</a>
+            <a class="hs-btn-o" href="#appointment">Schedule Visit</a>
+          </div>
+        </div>
+        <div class="hs-right">
+          <div class="hs-card-mini"><div class="hsc-icon">🔬</div><div><div class="hsc-val">Advanced Diagnosis</div><div class="hsc-lbl">Accurate & precise</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">💆</div><div><div class="hsc-val">Cosmetic Services</div><div class="hsc-lbl">Anti-aging & rejuvenation</div></div></div>
+          <div class="hs-card-mini"><div class="hsc-icon">🏥</div><div><div class="hsc-val">Centre For Skin</div><div class="hsc-lbl">Delhi's trusted clinic</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="h-arr h-prev" onclick="hsPrev()">&#8592;</button>
+  <button class="h-arr h-next" onclick="hsNext()">&#8594;</button>
+  <div class="hero-ctrl">
+    <div class="h-ind active" onclick="hsGo(0)"></div>
+    <div class="h-ind" onclick="hsGo(1)"></div>
+    <div class="h-ind" onclick="hsGo(2)"></div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE -->
+<div class="why-strip">
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">👶</div>
+      <div class="why-title">Pediatric Expert</div>
+      <div class="why-sub">Specialized in children's skin</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">20 Years Experience</div>
+      <div class="why-sub">Decades of clinical expertise</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💊</div>
+      <div class="why-title">Evidence-Based Care</div>
+      <div class="why-sub">Latest treatment protocols</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">❤️</div>
+      <div class="why-title">Patient-Centered</div>
+      <div class="why-sub">Compassionate & caring approach</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-layout">
+    <div class="doctor-profile">
+      <div class="dp-img">
+        👨‍⚕️
+        <div class="dp-badge">
+          <div class="dp-badge-title">Board Certified</div>
+          <div class="dp-badge-val">Pediatric Dermatologist</div>
+        </div>
+      </div>
+      <div class="dp-info">
+        <h3>Dr. Gaurav Nakra</h3>
+        <div class="specialty">MD Dermatology · Pediatric Specialist</div>
+        <div class="dp-stats">
+          <div class="dp-stat"><div class="dp-stat-num">20+</div><div class="dp-stat-lbl">Years Exp.</div></div>
+          <div class="dp-stat"><div class="dp-stat-num">₹1500</div><div class="dp-stat-lbl">Consult Fee</div></div>
+          <div class="dp-stat"><div class="dp-stat-num">4.9★</div><div class="dp-stat-lbl">Rating</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Delhi's Trusted <em>Pediatric</em> Dermatologist</h2>
+      <p>Dr. Gaurav Nakra is a distinguished dermatologist with over 20 years of clinical experience, specializing in pediatric dermatology at Centre For Skin, Vivek Vihar, Karkardooma, Delhi. He is recognized for his expertise in diagnosing and treating complex skin conditions in children and adults.</p>
+      <p>His gentle approach, combined with extensive clinical knowledge, makes him the preferred choice for parents seeking specialized dermatological care for their children. Dr. Nakra is trained in the latest evidence-based dermatological treatments and procedures.</p>
+      <div class="about-features">
+        <div class="af">
+          <div class="af-icon">👶</div>
+          <div>
+            <div class="af-title">Pediatric Dermatology</div>
+            <div class="af-desc">Expert care for infants, children, and adolescents</div>
+          </div>
+        </div>
+        <div class="af">
+          <div class="af-icon">🔬</div>
+          <div>
+            <div class="af-title">Advanced Diagnostics</div>
+            <div class="af-desc">Precise diagnosis using latest technologies</div>
+          </div>
+        </div>
+        <div class="af">
+          <div class="af-icon">✨</div>
+          <div>
+            <div class="af-title">Cosmetic Dermatology</div>
+            <div class="af-desc">Anti-aging, pigmentation, and rejuvenation treatments</div>
+          </div>
+        </div>
+      </div>
+      <a class="btn-purple" href="#appointment">Schedule Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-head">
+    <h2>Our <em>Specialised</em> Services</h2>
+    <p>Comprehensive skin care for patients of all ages with a special focus on pediatric dermatology</p>
+  </div>
+  <div class="services-grid">
+    <div class="sc sc1">
+      <div class="sc-icon-wrap">👶</div>
+      <div class="sc-body">
+        <div class="sc-title">Pediatric Dermatology</div>
+        <div class="sc-desc">Expert skin care for infants, children, and teenagers. Treating eczema, diaper rash, birthmarks, and pediatric-specific skin conditions with gentle, safe methods.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+    <div class="sc sc2">
+      <div class="sc-icon-wrap">🌊</div>
+      <div class="sc-body">
+        <div class="sc-title">Eczema & Atopic Skin</div>
+        <div class="sc-desc">Comprehensive management of eczema and atopic dermatitis — especially prevalent in children. Personalized treatment plans for long-term relief.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+    <div class="sc sc3">
+      <div class="sc-icon-wrap">✨</div>
+      <div class="sc-body">
+        <div class="sc-title">Acne Treatment</div>
+        <div class="sc-desc">Evidence-based acne management for teens and adults. Scar revision and prevention strategies for a clear, confident complexion.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+    <div class="sc sc4">
+      <div class="sc-icon-wrap">🌿</div>
+      <div class="sc-body">
+        <div class="sc-title">Psoriasis & Chronic Conditions</div>
+        <div class="sc-desc">Advanced management of psoriasis, vitiligo, and other chronic inflammatory skin conditions using the latest therapeutic protocols.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+    <div class="sc sc5">
+      <div class="sc-icon-wrap">💆</div>
+      <div class="sc-body">
+        <div class="sc-title">Cosmetic Dermatology</div>
+        <div class="sc-desc">Anti-aging treatments, laser procedures, chemical peels, and skin brightening therapies for a youthful, radiant appearance.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+    <div class="sc sc6">
+      <div class="sc-icon-wrap">🔬</div>
+      <div class="sc-body">
+        <div class="sc-title">Skin Allergy & Patch Testing</div>
+        <div class="sc-desc">Comprehensive allergy evaluation and patch testing to identify triggers and develop targeted treatment and avoidance strategies.</div>
+        <div class="sc-link">Learn More →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-top">
+    <h2>What Our <em>Patients</em> Say</h2>
+    <p>Real stories from real patients and their families</p>
+  </div>
+  <div class="test-carousel-wrap">
+    <div class="test-slides" id="testS">
+      <div class="ts-slide">
+        <div class="tc">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"Dr. Nakra is exceptional with children. My son had severe eczema from birth and after 3 months of treatment, his skin is almost completely clear. He is patient, kind, and incredibly knowledgeable."</p>
+          <div class="tc-auth">
+            <div class="tc-av">👩</div>
+            <div>
+              <div class="tc-name">Reena Sharma</div>
+              <div class="tc-loc">Vivek Vihar, Delhi</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"We traveled from Noida specifically to see Dr. Nakra for our daughter's skin condition. His diagnosis was precise and the treatment was gentle yet highly effective. Worth every rupee of the fee."</p>
+          <div class="tc-auth">
+            <div class="tc-av">👨</div>
+            <div>
+              <div class="tc-name">Ajay Gupta</div>
+              <div class="tc-loc">Noida, UP</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"My teenage daughter struggled with severe acne for years. Dr. Nakra's treatment plan showed visible results within 6 weeks. He's professional, empathetic, and genuinely invested in his patients."</p>
+          <div class="tc-auth">
+            <div class="tc-av">👩</div>
+            <div>
+              <div class="tc-name">Sunita Malhotra</div>
+              <div class="tc-loc">Karkardooma, Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="test-nav">
+      <div class="tn active"></div>
+      <div class="tn"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-wrap">
+    <div class="appt-card">
+      <h2>Book Your <em>Appointment</em></h2>
+      <div class="frow">
+        <div class="fg">
+          <label>Patient Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="fg">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Email</label>
+        <input type="email" placeholder="email@example.com">
+      </div>
+      <div class="fg">
+        <label>Patient Age Group</label>
+        <select>
+          <option>Select age group</option>
+          <option>Infant (0-2 years)</option>
+          <option>Child (3-12 years)</option>
+          <option>Teenager (13-18 years)</option>
+          <option>Adult (18+ years)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Service Required</label>
+        <select>
+          <option>Select service</option>
+          <option>Pediatric Consultation</option>
+          <option>Eczema Treatment</option>
+          <option>Acne Treatment</option>
+          <option>Psoriasis Management</option>
+          <option>Cosmetic Dermatology</option>
+          <option>Allergy Testing</option>
+        </select>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="fg">
+          <label>Preferred Time</label>
+          <select>
+            <option>Morning (9AM–1PM)</option>
+            <option>Afternoon (1PM–5PM)</option>
+            <option>Evening (5PM–7PM)</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Describe the Concern</label>
+        <textarea rows="3" placeholder="Describe the skin condition or symptoms..."></textarea>
+      </div>
+      <button class="sbtn" onclick="alert('Appointment request submitted! We will confirm within 24 hours.')">Confirm Appointment Request</button>
+    </div>
+    <div class="appt-aside">
+      <h3>Clinic Details</h3>
+      <div class="info-tiles">
+        <div class="it">
+          <div class="it-icon">📍</div>
+          <div>
+            <div class="it-title">Address</div>
+            <div class="it-val">Vivek Vihar, Karkardooma<br>Delhi</div>
+          </div>
+        </div>
+        <div class="it">
+          <div class="it-icon">⏰</div>
+          <div>
+            <div class="it-title">Clinic Hours</div>
+            <div class="it-val">Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: Closed</div>
+          </div>
+        </div>
+        <div class="it">
+          <div class="it-icon">👨‍⚕️</div>
+          <div>
+            <div class="it-title">Specialist</div>
+            <div class="it-val">Dr. Gaurav Nakra<br>MD Dermatology · 20 Years Exp.</div>
+          </div>
+        </div>
+        <div class="it">
+          <div class="it-icon">👶</div>
+          <div>
+            <div class="it-title">Specialty</div>
+            <div class="it-val">Pediatric Dermatologist<br>Children & Adults</div>
+          </div>
+        </div>
+      </div>
+      <div class="fee-pill">
+        <div class="fp-amt">₹1,500</div>
+        <div class="fp-lbl">Consultation Fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fb">
+      <h3>Centre For Skin</h3>
+      <p>Delhi's leading pediatric dermatology centre. Dr. Gaurav Nakra provides expert, compassionate skin care for patients of all ages — with a specialization in pediatric dermatology.</p>
+      <div class="fb-socials">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">🐦</div>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Pediatric Skin</a></li>
+        <li><a href="#">Eczema Care</a></li>
+        <li><a href="#">Acne Treatment</a></li>
+        <li><a href="#">Psoriasis</a></li>
+        <li><a href="#">Cosmetic</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Doctor</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Vivek Vihar, Delhi</a></li>
+        <li><a href="#">Karkardooma</a></li>
+        <li><a href="#appointment">Book Visit</a></li>
+        <li><a href="#">Mon–Sat 9AM–7PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <span>© 2025 Centre For Skin · Dr. Gaurav Nakra · Delhi</span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+  let hsCur = 0;
+  const hsSl = document.getElementById('heroS');
+  const hsInds = document.querySelectorAll('.h-ind');
+  function hsGo(n) { hsCur = n; hsSl.style.transform = `translateX(-${hsCur * 100}%)`; hsInds.forEach((d,i) => d.classList.toggle('active', i===hsCur)); }
+  function hsNext() { hsGo((hsCur + 1) % 3); }
+  function hsPrev() { hsGo((hsCur - 1 + 3) % 3); }
+  setInterval(hsNext, 5000);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.sc, .tc, .af, .it').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
